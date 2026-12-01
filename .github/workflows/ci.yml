@@ -1,0 +1,47 @@
+# Build every target of qmk.json, run the unit tests and check that the drawings match the keymaps,
+# in the same qmk_cli image as the dev container, with the same make targets.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: qmkfm/qmk_cli
+    env:
+      QMK_HOME: /qmk_firmware
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up qmk_firmware
+        run: |
+          git config --global --add safe.directory '*'
+          echo "QMK_USERSPACE=$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          git clone --depth 1 --recurse-submodules --shallow-submodules https://github.com/qmk/qmk_firmware.git "$QMK_HOME"
+
+      - name: Link the keyboards, layouts and users code
+        run: make link
+
+      - name: Unit tests
+        run: |
+          # QMK only finds tests in a real folder under qmk_firmware/tests (a symbolic link is not followed)
+          cp -r tests/imper0502 "$QMK_HOME/tests/imper0502"
+          make test
+
+      - name: Build the targets of qmk.json
+        run: qmk userspace-compile
+
+      - name: Drawings are up to date
+        run: |
+          make draw
+          git diff --exit-code -- draw/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: "*.hex"
