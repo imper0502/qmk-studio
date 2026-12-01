@@ -1,0 +1,127 @@
+# keymap-drawer config of the temperance drawings (make draw). The drawings are generated from
+# the keymaps: qmk_keycode_map gives every keycode of the Base and Fn layers its label and colour.
+
+draw_config:
+  key_w: 64
+  key_h: 60
+  dark_mode: false
+  svg_extra_style: |
+    rect.mod   { fill: #e3cfb4; }
+    rect.dance { fill: #c5d4c0; }
+    rect.layer { fill: #cfc6dc; }
+    rect.mouse { fill: #bccbd9; }
+    rect.nav   { fill: #bcd3d0; }
+    rect.num   { fill: #e8dcae; }
+    rect.fkey  { fill: #d3d6da; }
+    rect.sym   { fill: #e4c9d0; }
+    rect.sys   { fill: #dbb9b4; }
+
+parse_config:
+  qmk_keycode_map:
+    "CW_TOGG": {t: "Caps Wd", type: sys}
+    "KC_0": {t: "0", type: num}
+    "KC_1": {t: "1", type: num}
+    "KC_2": {t: "2", type: num}
+    "KC_3": {t: "3", type: num}
+    "KC_4": {t: "4", type: num}
+    "KC_5": {t: "5", type: num}
+    "KC_6": {t: "6", type: num}
+    "KC_7": {t: "7", type: num}
+    "KC_8": {t: "8", type: num}
+    "KC_9": {t: "9", type: num}
+    "KC_A": {t: "A"}
+    "KC_AMPR": {t: "&", type: sym}
+    "KC_ASTR": {t: "*", type: sym}
+    "KC_AT": {t: "@", type: sym}
+    "KC_B": {t: "B"}
+    "KC_BSPC": {t: "Bksp", type: sys}
+    "KC_C": {t: "C"}
+    "KC_CIRC": {t: "^", type: sym}
+    "KC_COLN": {t: ":", type: sym}
+    "KC_COMM": {t: ",", s: "<", type: sym}
+    "KC_D": {t: "D"}
+    "KC_DEL": {t: "Del", type: sys}
+    "KC_DLR": {t: "$", type: sym}
+    "KC_DOT": {t: ".", s: ">", type: sym}
+    "KC_DOWN": {t: "↓", type: nav}
+    "KC_E": {t: "E"}
+    "KC_END": {t: "End", type: nav}
+    "KC_ENT": {t: "Enter", type: sys}
+    "KC_EQL": {t: "=", s: "+", type: sym}
+    "KC_EXLM": {t: "!", type: sym}
+    "KC_F": {t: "F"}
+    "KC_F1": {t: "F1", type: fkey}
+    "KC_F10": {t: "F10", type: fkey}
+    "KC_F11": {t: "F11", type: fkey}
+    "KC_F12": {t: "F12", type: fkey}
+    "KC_F2": {t: "F2", type: fkey}
+    "KC_F3": {t: "F3", type: fkey}
+    "KC_F4": {t: "F4", type: fkey}
+    "KC_F5": {t: "F5", type: fkey}
+    "KC_F6": {t: "F6", type: fkey}
+    "KC_F7": {t: "F7", type: fkey}
+    "KC_F8": {t: "F8", type: fkey}
+    "KC_F9": {t: "F9", type: fkey}
+    "KC_G": {t: "G"}
+    "KC_GRV": {t: "`", type: sym}
+    "KC_H": {t: "H"}
+    "KC_HASH": {t: "#", type: sym}
+    "KC_HOME": {t: "Home", type: nav}
+    "KC_I": {t: "I"}
+    "KC_INS": {t: "Ins", type: sys}
+    "KC_J": {t: "J"}
+    "KC_K": {t: "K"}
+    "KC_L": {t: "L"}
+    "KC_LBRC": {t: "[", type: sym}
+    "KC_LCBR": {t: "{", type: sym}
+    "KC_LEFT": {t: "←", type: nav}
+    "KC_LPRN": {t: "(", type: sym}
+    "KC_LSFT": {t: "Shift", type: mod}
+    "KC_M": {t: "M"}
+    "KC_MINS": {t: "-", s: "_", type: sym}
+    "KC_N": {t: "N"}
+    "KC_NO": {t: ""}
+    "KC_O": {t: "O"}
+    "KC_P": {t: "P"}
+    "KC_P0": {t: "0", type: num}
+    "KC_PSCR": {t: "PrtSc", type: sys}
+    "KC_PDOT": {t: ".", type: sym}
+    "KC_PERC": {t: "%", type: sym}
+    "KC_PGDN": {t: "PgDn", type: nav}
+    "KC_PGUP": {t: "PgUp", type: nav}
+    "KC_Q": {t: "Q"}
+    "KC_R": {t: "R"}
+    "KC_RBRC": {t: "]", type: sym}
+    "KC_RCBR": {t: "}", type: sym}
+    "KC_RGHT": {t: "→", type: nav}
+    "KC_RPRN": {t: ")", type: sym}
+    "KC_RSFT": {t: "Shift", type: mod}
+    "KC_S": {t: "S"}
+    "KC_SCLN": {t: ";", type: sym}
+    "KC_SLSH": {t: "/", s: "?", type: sym}
+    "KC_T": {t: "T"}
+    "KC_TAB": {t: "Tab", type: sys}
+    "KC_TRNS": {t: "▽", type: trans}
+    "KC_U": {t: "U"}
+    "KC_UP": {t: "↑", type: nav}
+    "KC_V": {t: "V"}
+    "KC_W": {t: "W"}
+    "KC_X": {t: "X"}
+    "KC_Y": {t: "Y"}
+    "KC_Z": {t: "Z"}
+    "LCA_MOD": {t: "Ctrl Alt", type: mod}
+    "LM_CAFN": {t: "C+A Fn", type: layer}
+    "MT_BSPC": {t: "Bksp", h: "Ctrl", type: mod}
+    "MT_ESC": {t: "Esc", h: "Win", type: mod}
+    "TD_ALT": {t: "Alt", s: "Ctrl Sft", h: "Alt", type: dance}
+    "TD_ASTB": {t: "Alt Sft Tab", type: dance}
+    "TD_ATAB": {t: "Alt Tab", type: dance}
+    "TD_BSLS": {t: "\\", s: "|", h: "Alt Fn", type: dance}
+    "TD_ENT": {t: "Enter", h: "Ctrl Fn", type: dance}
+    "TD_QUOT": {t: "'", s: "\"", h: "Win Fn", type: dance}
+    "TD_SFT": {t: "Sft", s: "Caps Wd", h: "Shift", type: dance}
+    "TD_SPC": {t: "Space", h: "Fn", type: dance}
+    "WC_D": {t: "Desk", s: "Win+D", type: sys}
+    "WC_F4": {t: "Close", s: "Desk", type: sys}
+    "WC_LEFT": {t: "Desk ←", type: sys}
+    "WC_RGHT": {t: "Desk →", type: sys}
