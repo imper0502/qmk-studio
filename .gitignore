@@ -1,0 +1,16 @@
+.build
+.vscode
+*.hex
+*.dxf
+*.elf
+targets
+*.bak
+*.swp
+*~
+.DS_Store
+._*
+*.bin
+*.uf2
+compile_commands.json
+.clangd/
+.cache/
