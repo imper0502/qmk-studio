@@ -21,6 +21,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 #if IMPER0502_TD_PRINT_SCREEN
     case TD(PRINT_SCREEN_DANCE):
 #endif
+#if IMPER0502_TD_GRAVE
+    case TD(GRAVE_DANCE):
+#endif
 #if IMPER0502_TD_EDGE
     case TD(QUOTE_DANCE):
     case TD(BACKSLASH_DANCE):

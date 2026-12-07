@@ -14,6 +14,9 @@ tap_dance_action_t tap_dance_actions[] = {
 #if IMPER0502_TD_PRINT_SCREEN
     [PRINT_SCREEN_DANCE] = TD_LAYER(td_print_screen),
 #endif
+#if IMPER0502_TD_GRAVE
+    [GRAVE_DANCE] = TD_LAYER(td_grave),
+#endif
 #if IMPER0502_TD_EDGE
     [QUOTE_DANCE] = TD_LAYER(td_quote),
     [BACKSLASH_DANCE] = TD_LAYER(td_backslash),

@@ -4,6 +4,9 @@
 bool get_retro_tapping(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
     case MT_BSPC:
+    case MT_BSLS:
+    case MT_QUOT:
+    case MT_PSCR:
         return false;
     default:
         return true;

@@ -32,4 +32,7 @@ void led_indicators_task(void);
 
 #define MT_ESC  GUI_T(KC_ESC)
 #define MT_BSPC LCTL_T(KC_BSPC)
+#define MT_BSLS LCA_T(KC_BSLS)
+#define MT_QUOT GUI_T(KC_QUOT)
+#define MT_PSCR LCA_T(KC_PSCR)
 #define LT_BTN3 LT(_FN, MS_BTN3)

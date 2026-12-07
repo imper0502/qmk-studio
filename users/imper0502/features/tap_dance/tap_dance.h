@@ -12,6 +12,9 @@ enum tap_dance_names {
 #if IMPER0502_TD_PRINT_SCREEN
     PRINT_SCREEN_DANCE,
 #endif
+#if IMPER0502_TD_GRAVE
+    GRAVE_DANCE,
+#endif
 #if IMPER0502_TD_EDGE
     QUOTE_DANCE,
     BACKSLASH_DANCE,
@@ -82,6 +85,9 @@ void td_backspace_reset(tap_dance_state_t *state, void *user_data);
 
 #if IMPER0502_TD_PRINT_SCREEN
 extern td_layer_t td_print_screen;
+#endif
+#if IMPER0502_TD_GRAVE
+extern td_layer_t td_grave;
 #endif
 #if IMPER0502_TD_EDGE
 extern td_layer_t td_quote;

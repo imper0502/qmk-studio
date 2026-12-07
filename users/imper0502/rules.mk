@@ -15,6 +15,7 @@ ifeq ($(strip $(TAP_DANCE_ENABLE)), yes)
     SRC += features/tap_dance/keys/shift.c
     SRC += features/tap_dance/keys/backspace.c
     SRC += features/tap_dance/keys/print_screen.c
+    SRC += features/tap_dance/keys/grave.c
     SRC += features/tap_dance/keys/quote.c
     SRC += features/tap_dance/keys/backslash.c
     SRC += features/tap_dance/keys/insert_plus.c

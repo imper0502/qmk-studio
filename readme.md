@@ -75,13 +75,13 @@ make draw                      # 由 keymap 重新產生 draw/ 的圖
 `tests/imper0502/` 是 [QMK 單元測試](https://docs.qmk.fm/unit_testing)(googletest),測 tap dance、逃脫機制與 retro tapping 的核心邏輯,不測鍵位:
 
 - `current_dance()` 依 tap 次數、按住與被打斷回傳的狀態。
-- 每個 tap dance(Control、Alt、Enter、Space、Backspace、Print Screen、引號、反斜線、Insert plus)在每種 tap 次數、點按或按住之後,都不會留下卡住的按鍵或修飾鍵。
+- 每個 tap dance(Control、Alt、Enter、Space、Backspace、Print Screen、Grave、引號、反斜線、Insert plus)在每種 tap 次數、點按或按住之後,都不會留下卡住的按鍵或修飾鍵。
 - 左 Alt 鍵:按住是 Alt,點一下再按住是 Shift+Ctrl。
 - 左 Control 鍵每種手勢送出什麼:點一、二、三下各送一、二、三次 Ctrl;按住維持 Ctrl;點一下再按住送 Alt+Shift;點兩下再按住維持 Ctrl。
-- 空白鍵、Print Screen 與 Enter 鍵每種手勢:點 n 下送 n 個;按住開 `_FN` 層(Print Screen 同時按住 Ctrl、Enter 同時按住 Ctrl);點一下再按住:空白鍵是 Ctrl+Shift、Print Screen 是 Alt+Shift、Enter 是 Shift+Alt(都加上 `_FN` 層);點兩下以上再按住會重複送出;單擊被其他鍵打斷時,停頓後是層、打字中是該鍵本身。
+- 空白鍵、Print Screen、Grave、反斜線與 Enter 鍵每種手勢:點 n 下送 n 個;按住開 `_FN` 層(Print Screen 與 Enter 同時按住 Ctrl,Grave 與反斜線同時按住 Alt);點一下再按住:空白鍵、Grave 與反斜線是 Ctrl+Shift、Print Screen 與 Enter 是 Alt+Shift(都加上 `_FN` 層);點兩下以上再按住會重複送出;單擊被其他鍵打斷時,停頓後是層、打字中是該鍵本身。
 - Shift 鍵(取代 `OSM`,沒有鎖定):點一下只讓下一個鍵加 Shift;點兩下以上開啟 Caps Word,Caps Word 開著時點任何下數都是關閉它;按住是 Shift,按住時按其他鍵,那個鍵也有 Shift;點一下以上再按住是 Ctrl+Alt。
 - `MT_ESC` 逃脫機制:單擊時清除殘留修飾鍵,按住當 Win 鍵使用時不清除其他按住中的修飾鍵。
-- `MT_BSPC` 關閉 retro tapping:按住超過 tapping term 放開不送出 Backspace,單擊仍送出 Backspace;`MT_ESC` 保留 retro tapping。
+- `MT_BSPC`、`MT_BSLS`、`MT_QUOT` 與 `MT_PSCR` 關閉 retro tapping:按住超過 tapping term 放開不送出 Backspace、反斜線、引號或 Print Screen,單擊仍正常送出;`MT_ESC` 保留 retro tapping。
 
 QMK 只在 `qmk_firmware/tests/` 底下找測試,所以 devcontainer 會把 `tests/imper0502` 掛進去(要真實資料夾,符號連結找不到),`users/imper0502` 則由 `make link` 連進去,在容器內執行 `make test:imper0502`。
 

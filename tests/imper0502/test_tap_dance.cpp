@@ -103,6 +103,7 @@ TEST_F(TapDanceRelease, Enter) { check(TD(ENTER_DANCE)); }
 TEST_F(TapDanceRelease, Space) { check(TD(SPACE_DANCE)); }
 TEST_F(TapDanceRelease, Backspace) { check(TD(BACKSPACE_DANCE)); }
 TEST_F(TapDanceRelease, PrintScreen) { check(TD(PRINT_SCREEN_DANCE)); }
+TEST_F(TapDanceRelease, Grave) { check(TD(GRAVE_DANCE)); }
 TEST_F(TapDanceRelease, Quote) { check(TD(QUOTE_DANCE)); }
 TEST_F(TapDanceRelease, Backslash) { check(TD(BACKSLASH_DANCE)); }
 TEST_F(TapDanceRelease, InsertPlus) { check(TD(INSERT_PLUS)); }
@@ -461,6 +462,12 @@ class PrintScreenKey : public DanceKeyTest {
 };
 DANCE_KEY_TESTS(PrintScreenKey)
 
+class GraveKey : public DanceKeyTest {
+   public:
+    GraveKey() : DanceKeyTest({TD(GRAVE_DANCE), KC_GRV, MOD_BIT(KC_LALT), MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL)}) {}
+};
+DANCE_KEY_TESTS(GraveKey)
+
 class BackslashKey : public DanceKeyTest {
    public:
     BackslashKey() : DanceKeyTest({TD(BACKSLASH_DANCE), KC_BSLS, MOD_BIT(KC_LALT), MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL)}) {}
@@ -637,12 +644,15 @@ class RetroTapping : public TestFixture {
    protected:
     KeymapKey mt_bspc = KeymapKey{0, 0, 0, MT_BSPC};
     KeymapKey mt_esc  = KeymapKey{0, 1, 0, MT_ESC};
+    KeymapKey mt_bsls = KeymapKey{0, 2, 0, MT_BSLS};
+    KeymapKey mt_quot = KeymapKey{0, 3, 0, MT_QUOT};
+    KeymapKey mt_pscr = KeymapKey{0, 4, 0, MT_PSCR};
 
     void SetUp() override {
         layer_clear();
         clear_mods();
         clear_oneshot_mods();
-        set_keymap({mt_bspc, mt_esc});
+        set_keymap({mt_bspc, mt_esc, mt_bsls, mt_quot, mt_pscr});
         EXPECT_CALL(driver, send_keyboard_mock(_)).WillRepeatedly(Invoke([&](report_keyboard_t& report) { reports.push_back(report); }));
     }
 
@@ -675,6 +685,60 @@ TEST_F(RetroTapping, HeldMtBspcDoesNotSendBackspace) {
 TEST_F(RetroTapping, TappedMtBspcStillSendsBackspace) {
     tap_key(mt_bspc);
     EXPECT_TRUE(sent(KC_BSPC));
+}
+
+TEST_F(RetroTapping, HeldMtBslsHoldsCtrlAltWithoutSendingBackslash) {
+    mt_bsls.press();
+    run_one_scan_loop();
+    idle_for(TAPPING_TERM * 2);
+    EXPECT_EQ(last_mods(), MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT));
+
+    mt_bsls.release();
+    run_one_scan_loop();
+
+    EXPECT_FALSE(sent(KC_BSLS));
+    EXPECT_EQ(last_mods(), 0);
+}
+
+TEST_F(RetroTapping, TappedMtBslsStillSendsBackslash) {
+    tap_key(mt_bsls);
+    EXPECT_TRUE(sent(KC_BSLS));
+}
+
+TEST_F(RetroTapping, HeldMtQuotHoldsWinWithoutSendingQuote) {
+    mt_quot.press();
+    run_one_scan_loop();
+    idle_for(TAPPING_TERM * 2);
+    EXPECT_EQ(last_mods(), MOD_BIT(KC_LGUI));
+
+    mt_quot.release();
+    run_one_scan_loop();
+
+    EXPECT_FALSE(sent(KC_QUOT));
+    EXPECT_EQ(last_mods(), 0);
+}
+
+TEST_F(RetroTapping, TappedMtQuotStillSendsQuote) {
+    tap_key(mt_quot);
+    EXPECT_TRUE(sent(KC_QUOT));
+}
+
+TEST_F(RetroTapping, HeldMtPscrHoldsCtrlAltWithoutSendingPrintScreen) {
+    mt_pscr.press();
+    run_one_scan_loop();
+    idle_for(TAPPING_TERM * 2);
+    EXPECT_EQ(last_mods(), MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT));
+
+    mt_pscr.release();
+    run_one_scan_loop();
+
+    EXPECT_FALSE(sent(KC_PSCR));
+    EXPECT_EQ(last_mods(), 0);
+}
+
+TEST_F(RetroTapping, TappedMtPscrStillSendsPrintScreen) {
+    tap_key(mt_pscr);
+    EXPECT_TRUE(sent(KC_PSCR));
 }
 
 TEST_F(RetroTapping, HeldMtEscStillSendsEsc) {

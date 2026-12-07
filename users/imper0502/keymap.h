@@ -18,10 +18,9 @@
 #define WC_RGHT LWIN(C(KC_RIGHT))
 #define WC_D    LWIN(C(KC_D))
 #define WC_F4   LWIN(C(KC_F4))
+#define ALT_ESC LALT(KC_ESC)
 
 #define LT_SPC  LT(_FN, KC_SPACE)
-#define LCA_MOD LCA(KC_NO)                  /* holds Ctrl+Alt */
-#define LM_CAFN LM(_FN, MOD_LCTL | MOD_LALT) /* holds Ctrl+Alt with the _FN layer */
 
 #if IMPER0502_TD_THUMB
 #define TD_CTL  TD(CONTROL_DANCE)
@@ -44,6 +43,9 @@
 #endif
 #if IMPER0502_TD_PRINT_SCREEN
 #define TD_PSCR TD(PRINT_SCREEN_DANCE)
+#endif
+#if IMPER0502_TD_GRAVE
+#define TD_GRV  TD(GRAVE_DANCE)
 #endif
 #if IMPER0502_TD_EDGE
 #define TD_QUOT TD(QUOTE_DANCE)
