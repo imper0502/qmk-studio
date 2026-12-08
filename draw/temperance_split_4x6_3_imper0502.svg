@@ -140,7 +140,7 @@ rect.sys   { fill: #dbb9b4; }
 <g transform="translate(73, 42) rotate(12.0)" class="key sys keypos-0">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sys"/>
 <text x="0" y="0" class="key sys tap">
-<tspan x="0" dy="-0.6em">Alt</tspan><tspan x="0" dy="1.2em">Esc</tspan>
+<tspan x="0" dy="-0.6em">Sft</tspan><tspan x="0" dy="1.2em">Tab</tspan>
 </text>
 </g>
 <g transform="translate(132, 55) rotate(12.0)" class="key sym keypos-1">

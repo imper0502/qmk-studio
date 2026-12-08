@@ -19,6 +19,7 @@
 #define WC_D    LWIN(C(KC_D))
 #define WC_F4   LWIN(C(KC_F4))
 #define ALT_ESC LALT(KC_ESC)
+#define SFT_TAB LSFT(KC_TAB)
 
 #define LT_SPC  LT(_FN, KC_SPACE)
 
