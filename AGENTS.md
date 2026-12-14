@@ -1,8 +1,16 @@
 # Workspace Rules
 
 ## 不用問，直接做
-- 讀檔、搜尋、跑測試、編譯、lint、`make draw`、在隔離環境驗證、清掉自己建立的暫存檔與 volume。
-- 在本機建立 commit（訊息照 repo 既有格式：`<路徑>: <改完後的狀態>`，空一行，英文段落說明）。
+- 讀檔、搜尋、修改程式碼／測試／文件、清掉自己建立的暫存檔與 volume。
+- 執行「收尾」（`finalize`）時，一次直接完成以下整組動作，不用逐項詢問（但仍不自動 `git push`）：
+  1. `make draw` 更新 SVG 圖檔
+  2. 在本機建立 commit（訊息照 repo 既有格式：`<路徑>: <改完後的狀態>`，空一行，英文段落說明）
+  3. 執行 `.\scripts\verify-commits.ps1` 隔離驗證（清快取、單元測試、`qmk.json` 全 target 編譯、`make draw` 無差異）
+  4. 編譯 `temperance:imper0502` 的 `.hex`（除非另外指定其他 target）
+  5. 確認暫存檔與 Docker volume 清乾淨並給一次總結
+
+## 不要每一輪自動做
+- 平常連續改鍵位或改程式時，**只改程式碼、測試與文件**；不要每輪自動跑 `make draw`、commit、隔離驗證或編譯 `.hex`，等我說「**收尾**」（或 `finalize`）再一次做完。
 
 ## 一定要先問
 - `git push`、`git push --force*`、改寫已 push 的 history。
