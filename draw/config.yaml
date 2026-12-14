@@ -112,7 +112,7 @@ parse_config:
     "MT_BSLS": {t: "\\", s: "|", h: "Ctrl Alt", type: mod}
     "MT_BSPC": {t: "Bksp", h: "Ctrl", type: mod}
     "MT_ESC": {t: "Esc", h: "Win", type: mod}
-    "MT_PSCR": {t: "PrtSc", h: "Ctrl Alt", type: mod}
+    "MT_GRV": {t: "`", s: "~", h: "Ctrl Alt", type: mod}
     "MT_QUOT": {t: "'", s: "\"", h: "Win", type: mod}
     "SFT_TAB": {t: "Sft Tab", type: sys}
     "TD_ALT": {t: "Alt", s: "Ctrl Sft", h: "Alt", type: dance}

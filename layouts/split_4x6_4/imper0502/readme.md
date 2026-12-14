@@ -11,7 +11,7 @@ LAYOUT_split_4x6_4
 ├───┼───┼───┼───┼───┼───┤             ├───┼───┼───┼───┼───┼───┤
 │esc│ a │ r │ s │ t │ g │             │ m │ n │ e │ i │ o │' "│
 ├───┼───┼───┼───┼───┼───┤             ├───┼───┼───┼───┼───┼───┤
-│pca│ z │ x │ c │ d │ v │             │ k │ h │, <│. >│/ ?│\ |│
+│` ~│ z │ x │ c │ d │ v │             │ k │ h │, <│. >│/ ?│\ |│
 └───┴───┴───┴───┴───┴───┘             └───┴───┴───┴───┴───┴───┘
                 ┌───┬───┬───┐     ┌───┬───┬───┐
             ┌───┤alt│sft│bs │     │ent│spc│` ~├───┐
@@ -19,7 +19,7 @@ LAYOUT_split_4x6_4
             └───┘                             └───┘
 ```
 
-`esc` is a mod-tap (gui), `'` taps a quote and holds Win (`MT_QUOT`), the two keys at the top left are Shift+Tab (`SFT_TAB`) and `!`, `bs` on the thumb taps Backspace and holds Ctrl (a mod-tap: tap then hold repeats Backspace), `alt` on the thumb is the Alt tap dance (hold is Alt, one tap then hold is Ctrl+Shift), `pca` at the bottom left taps Print Screen and holds Ctrl+Alt (`MT_PSCR`) and `\` at the bottom right taps a backslash and holds Ctrl+Alt (`MT_BSLS`), `` ` ~ `` on the thumb taps a backtick and holds Alt with the `_FN` layer (one tap then hold is Shift+Ctrl with the `_FN` layer); the outer thumb keys are unassigned. `TD_ASTB` and `TD_ATAB` are also the two left keys of the bottom row of the `_FN` layer. Shared code and the feature switches live in `users/imper0502`, see its readme.
+`esc` is a mod-tap (gui), `'` taps a quote and holds Win (`MT_QUOT`), the two keys at the top left are Shift+Tab (`SFT_TAB`) and `!`, `bs` on the thumb taps Backspace and holds Ctrl (a mod-tap: tap then hold repeats Backspace), `alt` on the thumb is the Alt tap dance (hold is Alt, one tap then hold is Ctrl+Shift), `` ` ~ `` at the bottom left taps a backtick and holds Ctrl+Alt (`MT_GRV`) and `\` at the bottom right taps a backslash and holds Ctrl+Alt (`MT_BSLS`), `` ` ~ `` on the thumb taps a backtick and holds Alt with the `_FN` layer (one tap then hold is Shift+Ctrl with the `_FN` layer); the outer thumb keys are unassigned. `TD_ASTB` and `TD_ATAB` are also the two left keys of the bottom row of the `_FN` layer. Shared code and the feature switches live in `users/imper0502`, see its readme.
 
 ## Compile
 

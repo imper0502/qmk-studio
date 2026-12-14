@@ -7,8 +7,8 @@
 | 路徑 | 內容 |
 |---|---|
 | `config.h` | 所有 `imper0502` keymap 共用的設定:retro tapping 與 neutralizer、one-shot 逾時、滑鼠鍵、LED。各 layout 的 `config.h` 只放功能開關與該 layout 自己的設定 |
-| `imper0502.h` / `imper0502.c` | 層名稱、共用巨集(`MT_ESC`、`MT_BSPC`、`MT_BSLS`、`MT_QUOT`、`MT_PSCR`、`LT_BTN3`),以及 `get_retro_tapping`(對 `MT_BSPC`、`MT_BSLS`、`MT_QUOT` 與 `MT_PSCR` 關閉 retro tapping)、`matrix_scan_user`、`keyboard_post_init_user`、`process_record_user` |
-| `layout_4x6.h` | split_4x6_3/4/5 共用的鍵位:每層的 4x6 主區(`<層>_4x6`)與內側六個拇指鍵(`<層>_THUMBS`),以及展開它們的 `LAYOUT_split_4x6_<n>_w`。三個 `keymap.c` 只補自己多出的外側與下排拇指鍵,改鍵位只要改這個檔 |
+| `imper0502.h` / `imper0502.c` | 層名稱、共用巨集(`MT_ESC`、`MT_BSPC`、`MT_BSLS`、`MT_QUOT`、`MT_GRV`、`LT_BTN3`),以及 `get_retro_tapping`(對 `MT_BSPC`、`MT_BSLS`、`MT_QUOT` 與 `MT_GRV` 關閉 retro tapping)、`matrix_scan_user`、`keyboard_post_init_user`、`process_record_user` |
+| `layout_4x6.h` | split_4x6_3/4/5 共用的鍵位:每層的 4x6 主區(`<層>_4x6`)與內側四個拇指鍵(`<層>_THUMBS`),以及展開它們的 `LAYOUT_split_4x6_<n>_w`。三個 `keymap.c` 補上各自其餘的外側與下排拇指鍵 |
 | `keymap.h` | 只給 `keymap.c` 引用:QMK 直接從 keymap 讀取的表(tap dance、key override、combo)與 keymap 用的巨集 |
 | `features/<feature>/` | 一個資料夾對應一組有關聯的開關,內含程式碼與該組的 `switches.h`(預設值與相依檢查) |
 | `features/switches.h` | 引入各資料夾的 `switches.h` |

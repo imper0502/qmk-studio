@@ -19,9 +19,9 @@
 #include "layout_4x6.h"
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [_BS] = LAYOUT_split_4x6_3_w(BS_4x6, BS_THUMBS),
-    [_QW] = LAYOUT_split_4x6_3_w(QW_4x6, QW_THUMBS),
-    [_NP] = LAYOUT_split_4x6_3_w(NP_4x6, NP_THUMBS),
-    [_MK] = LAYOUT_split_4x6_3_w(MK_4x6, MK_THUMBS),
-    [_FN] = LAYOUT_split_4x6_3_w(FN_4x6, FN_THUMBS)
+    [_BS] = LAYOUT_split_4x6_3_w(BS_4x6, TD_ALT , BS_THUMBS, TD_GRV ),
+    [_QW] = LAYOUT_split_4x6_3_w(QW_4x6, _______, QW_THUMBS, _______),
+    [_NP] = LAYOUT_split_4x6_3_w(NP_4x6, MS_BTN1, NP_THUMBS, KC_PDOT),
+    [_MK] = LAYOUT_split_4x6_3_w(MK_4x6, XXXXXXX, MK_THUMBS, MS_BTN2),
+    [_FN] = LAYOUT_split_4x6_3_w(FN_4x6, KC_DOT , FN_THUMBS, KC_PGDN)
 };
