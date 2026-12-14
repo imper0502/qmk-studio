@@ -15,6 +15,12 @@ enum tap_dance_names {
 #if IMPER0502_TD_GRAVE
     GRAVE_DANCE,
 #endif
+#if IMPER0502_TD_LBRC
+    LBRC_DANCE,
+#endif
+#if IMPER0502_TD_SCLN
+    SCLN_DANCE,
+#endif
 #if IMPER0502_TD_EDGE
     QUOTE_DANCE,
     BACKSLASH_DANCE,
@@ -88,6 +94,12 @@ extern td_layer_t td_print_screen;
 #endif
 #if IMPER0502_TD_GRAVE
 extern td_layer_t td_grave;
+#endif
+#if IMPER0502_TD_LBRC
+extern td_layer_t td_lbracket;
+#endif
+#if IMPER0502_TD_SCLN
+extern td_layer_t td_semicolon;
 #endif
 #if IMPER0502_TD_EDGE
 extern td_layer_t td_quote;

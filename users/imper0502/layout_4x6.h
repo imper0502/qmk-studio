@@ -13,7 +13,7 @@
 #define LAYOUT_split_4x6_5_w(...) LAYOUT_split_4x6_5(__VA_ARGS__)
 
 #define BS_4x6 \
-    SFT_TAB, KC_EXLM, KC_AT  , KC_HASH, KC_LPRN, KC_RPRN,                   KC_CIRC, KC_AMPR, KC_ASTR, KC_DLR , KC_INS , KC_DEL , \
+    SFT_TAB, KC_EXLM, KC_AT  , KC_HASH, KC_LPRN, KC_RPRN,                   KC_CIRC, KC_AMPR, KC_ASTR, KC_DLR , KC_UNDS, KC_PLUS, \
     KC_TAB , KC_Q   , KC_W   , KC_F   , KC_P   , KC_B   ,                   KC_J   , KC_L   , KC_U   , KC_Y   , KC_MINS, KC_EQL , \
     MT_ESC , KC_A   , KC_R   , KC_S   , KC_T   , KC_G   ,                   KC_M   , KC_N   , KC_E   , KC_I   , KC_O   , MT_QUOT, \
     MT_GRV , KC_Z   , KC_X   , KC_C   , KC_D   , KC_V   ,                   KC_K   , KC_H   , KC_COMM, KC_DOT , KC_SLSH, MT_BSLS
@@ -42,7 +42,7 @@
 
 #define FN_4x6 \
     KC_F1  , KC_F2  , KC_F3  , KC_F4  , KC_F5  , KC_F6  ,                   KC_F7  , KC_F8  , KC_F9  , KC_F10 , KC_F11 , KC_F12 , \
-    WC_D   , WC_F4  , KC_7   , KC_8   , KC_9   , KC_0   ,                   KC_BSPC, KC_HOME, KC_UP  , KC_END , KC_LCBR, KC_RCBR, \
-    WC_LEFT, WC_RGHT, KC_4   , KC_5   , KC_6   , CW_TOGG,                   KC_ENT , KC_LEFT, KC_DOWN, KC_RGHT, KC_LBRC, KC_RBRC, \
-    TD_ASTB, TD_ATAB, KC_1   , KC_2   , KC_3   , KC_LSFT,                   KC_RSFT, KC_PGUP, KC_SCLN, KC_COLN, KC_PERC, XXXXXXX
-#define FN_THUMBS KC_0   , _______, KC_ENT , XXXXXXX
+    WC_F4  , KC_LCBR, KC_7   , KC_8   , KC_9   , KC_0   ,                   KC_BSPC, KC_HOME, KC_UP  , KC_END , KC_RCBR, WC_D   , \
+    WC_LEFT, KC_LBRC, KC_4   , KC_5   , KC_6   , CW_TOGG,                   KC_ENT , KC_LEFT, KC_DOWN, KC_RGHT, KC_RBRC, WC_RGHT, \
+    XXXXXXX, XXXXXXX, KC_1   , KC_2   , KC_3   , XXXXXXX,                   KC_RSFT, KC_PGUP, KC_SCLN, KC_COLN, KC_PERC, XXXXXXX
+#define FN_THUMBS KC_0   , KC_BSPC , KC_ENT , XXXXXXX

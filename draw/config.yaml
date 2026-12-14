@@ -89,6 +89,8 @@ parse_config:
     "KC_PERC": {t: "%", type: sym}
     "KC_PGDN": {t: "PgDn", type: nav}
     "KC_PGUP": {t: "PgUp", type: nav}
+    "KC_PLUS": {t: "+", type: sym}
+    "KC_PSCR": {t: "PrtSc", type: sys}
     "KC_Q": {t: "Q"}
     "KC_R": {t: "R"}
     "KC_RBRC": {t: "]", type: sym}
@@ -103,6 +105,7 @@ parse_config:
     "KC_TAB": {t: "Tab", type: sys}
     "KC_TRNS": {t: "▽", type: trans}
     "KC_U": {t: "U"}
+    "KC_UNDS": {t: "_", type: sym}
     "KC_UP": {t: "↑", type: nav}
     "KC_V": {t: "V"}
     "KC_W": {t: "W"}
@@ -120,6 +123,8 @@ parse_config:
     "TD_ATAB": {t: "Alt Tab", type: dance}
     "TD_ENT": {t: "Enter", h: "Ctrl Fn", type: dance}
     "TD_GRV": {t: "`", s: "~", h: "Alt Fn", type: dance}
+    "TD_LBRC": {t: "[", s: "{", h: "Alt Fn", type: dance}
+    "TD_SCLN": {t: ";", s: ":", h: "Alt Fn", type: dance}
     "TD_SFT": {t: "Sft", s: "Caps Wd", h: "Shift", type: dance}
     "TD_SPC": {t: "Space", h: "Fn", type: dance}
     "WC_D": {t: "Desk", s: "Win+D", type: sys}

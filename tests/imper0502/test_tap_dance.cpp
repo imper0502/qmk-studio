@@ -104,6 +104,8 @@ TEST_F(TapDanceRelease, Space) { check(TD(SPACE_DANCE)); }
 TEST_F(TapDanceRelease, Backspace) { check(TD(BACKSPACE_DANCE)); }
 TEST_F(TapDanceRelease, PrintScreen) { check(TD(PRINT_SCREEN_DANCE)); }
 TEST_F(TapDanceRelease, Grave) { check(TD(GRAVE_DANCE)); }
+TEST_F(TapDanceRelease, LBracket) { check(TD(LBRC_DANCE)); }
+TEST_F(TapDanceRelease, Semicolon) { check(TD(SCLN_DANCE)); }
 TEST_F(TapDanceRelease, Quote) { check(TD(QUOTE_DANCE)); }
 TEST_F(TapDanceRelease, Backslash) { check(TD(BACKSLASH_DANCE)); }
 TEST_F(TapDanceRelease, InsertPlus) { check(TD(INSERT_PLUS)); }
@@ -467,6 +469,18 @@ class GraveKey : public DanceKeyTest {
     GraveKey() : DanceKeyTest({TD(GRAVE_DANCE), KC_GRV, MOD_BIT(KC_LALT), MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL)}) {}
 };
 DANCE_KEY_TESTS(GraveKey)
+
+class LBracketKey : public DanceKeyTest {
+   public:
+    LBracketKey() : DanceKeyTest({TD(LBRC_DANCE), KC_LBRC, MOD_BIT(KC_LALT), MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL)}) {}
+};
+DANCE_KEY_TESTS(LBracketKey)
+
+class SemicolonKey : public DanceKeyTest {
+   public:
+    SemicolonKey() : DanceKeyTest({TD(SCLN_DANCE), KC_SCLN, MOD_BIT(KC_LALT), MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL)}) {}
+};
+DANCE_KEY_TESTS(SemicolonKey)
 
 class BackslashKey : public DanceKeyTest {
    public:

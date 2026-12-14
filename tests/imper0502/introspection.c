@@ -14,6 +14,8 @@
 #include "features/tap_dance/keys/backspace.c"
 #include "features/tap_dance/keys/print_screen.c"
 #include "features/tap_dance/keys/grave.c"
+#include "features/tap_dance/keys/lbracket.c"
+#include "features/tap_dance/keys/semicolon.c"
 #include "features/tap_dance/keys/quote.c"
 #include "features/tap_dance/keys/backslash.c"
 #include "features/tap_dance/keys/insert_plus.c"

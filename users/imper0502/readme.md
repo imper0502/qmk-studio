@@ -12,8 +12,8 @@
 | `keymap.h` | 只給 `keymap.c` 引用:QMK 直接從 keymap 讀取的表(tap dance、key override、combo)與 keymap 用的巨集 |
 | `features/<feature>/` | 一個資料夾對應一組有關聯的開關,內含程式碼與該組的 `switches.h`(預設值與相依檢查) |
 | `features/switches.h` | 引入各資料夾的 `switches.h` |
-| `features/tap_dance/` | tap dance 的共用部分:`tap_dance.h/.c`(狀態與 `current_dance()`)、`layer_dance.c`(空白鍵、Enter、Print Screen、Grave、引號與反斜線鍵共用的邏輯)、`tap_dance_actions.h`(QMK 讀取的 action 表)、`idle_timer.c`、`tapping_term.c` |
-| `features/tap_dance/keys/` | 一個鍵一個檔,放該鍵的 finished/reset 實作:`control.c`、`alt.c`、`enter.c`、`space.c`、`shift.c`、`backspace.c`(六者共用 `IMPER0502_TD_THUMB`)、`print_screen.c`、`grave.c`、`quote.c`、`backslash.c`、`insert_plus.c`、`table.c`、`alt_table.c`、`alt_sft_table.c`。每個檔案由對應的 `IMPER0502_TD_*` 開關控制。其中 `enter.c`、`space.c`、`print_screen.c`、`grave.c`、`quote.c`、`backslash.c` 只定義各自的鍵碼與修飾鍵,邏輯共用 `layer_dance.c` |
+| `features/tap_dance/` | tap dance 的共用部分:`tap_dance.h/.c`(狀態與 `current_dance()`)、`layer_dance.c`(空白鍵、Enter、Print Screen、Grave、`[`、`;`、引號與反斜線鍵共用的邏輯)、`tap_dance_actions.h`(QMK 讀取的 action 表)、`idle_timer.c`、`tapping_term.c` |
+| `features/tap_dance/keys/` | 一個鍵一個檔,放該鍵的 finished/reset 實作:`control.c`、`alt.c`、`enter.c`、`space.c`、`shift.c`、`backspace.c`(六者共用 `IMPER0502_TD_THUMB`)、`print_screen.c`、`grave.c`、`lbracket.c`、`semicolon.c`、`quote.c`、`backslash.c`、`insert_plus.c`、`table.c`、`alt_table.c`、`alt_sft_table.c`。每個檔案由對應的 `IMPER0502_TD_*` 開關控制。其中 `enter.c`、`space.c`、`print_screen.c`、`grave.c`、`lbracket.c`、`semicolon.c`、`quote.c`、`backslash.c` 只定義各自的鍵碼與修飾鍵,邏輯共用 `layer_dance.c` |
 
 ## Feature switches
 
@@ -24,6 +24,8 @@
 | `tap_dance/` | `IMPER0502_TD_THUMB` | 1 | `TD_CTL`、`TD_ALT`、`TD_ENT`、`TD_SPC`、`TD_SFT`、`TD_BSPC` |
 | | `IMPER0502_TD_PRINT_SCREEN` | 1 | `TD_PSCR` |
 | | `IMPER0502_TD_GRAVE` | 0 | `TD_GRV` |
+| | `IMPER0502_TD_LBRC` | 0 | `TD_LBRC` |
+| | `IMPER0502_TD_SCLN` | 0 | `TD_SCLN` |
 | | `IMPER0502_TD_EDGE` | 0 | `TD_QUOT`、`TD_BSLS` |
 | | `IMPER0502_TD_INSERT_PLUS` | 0 | `TD_INSP` |
 | | `IMPER0502_TD_TABLE` | 0 | `TD_RTAB` |
@@ -40,7 +42,7 @@
 | `leader/` | `LEADER_ENABLE = yes` |
 | `combo/` | `COMBO_ENABLE = yes`;`config.h` 定義 `COMBO_ONLY_FROM_LAYER 0`(`_BS`),combo 永遠用 Base 層的鍵碼比對,所以在每一層的同樣實體位置都會觸發;D 或 V 加左拇指 Shift(`TD_SFT`)按住會開 NumPad 或 Mouse 層(`MO()`),放開就關 |
 | `led/` | 鍵盤定義了 `LED_PIN_ON_STATE`、`TXLED`、`RXLED` 才會編進去 |
-| `tap_dance/idle_timer.c` | 跟著 `IMPER0502_TD_THUMB`、`IMPER0502_TD_PRINT_SCREEN`、`IMPER0502_TD_GRAVE` 或 `IMPER0502_TD_EDGE`:按住會開 `_FN` 層的 tap dance 會讀 `is_idle_timeout`,且 `KC_ESC` 與單擊 `MT_ESC` 會清除修飾鍵 |
+| `tap_dance/idle_timer.c` | 跟著 `IMPER0502_TD_THUMB`、`IMPER0502_TD_PRINT_SCREEN`、`IMPER0502_TD_GRAVE`、`IMPER0502_TD_LBRC`、`IMPER0502_TD_SCLN` 或 `IMPER0502_TD_EDGE`:按住會開 `_FN` 層的 tap dance 會讀 `is_idle_timeout`,且 `KC_ESC` 與單擊 `MT_ESC` 會清除修飾鍵 |
 
 `tap_dance/` 的開關需要 `TAP_DANCE_ENABLE = yes`,`IMPER0502_TD_THUMB` 另外需要 `CAPS_WORD_ENABLE = yes`(`TD_SFT` 用 Caps Word),`IMPER0502_OVERRIDE_PUNCT` 需要 `KEY_OVERRIDE_ENABLE = yes`,不符合時編譯會出現 `#error`。keymap 用到的 `TD_*` 所對應的開關必須是 1,否則會出現 `undeclared` 錯誤。
 
