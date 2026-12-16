@@ -20,6 +20,8 @@
 #define WC_F4   LWIN(C(KC_F4))
 #define ALT_ESC LALT(KC_ESC)
 #define SFT_TAB LSFT(KC_TAB)
+#define LA_LCTL LCA(KC_NO)
+#define RA_RCTL RCA(KC_NO)
 
 #define LT_SPC  LT(_FN, KC_SPACE)
 

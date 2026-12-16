@@ -21,6 +21,8 @@ LEGENDS = {
     "KC_INS": ("Ins", "sys"),
     "KC_LCBR": ("{", "sym"),
     "KC_RCBR": ("}", "sym"),
+    "KC_LBRC": ("[", "sym"),
+    "KC_RBRC": ("]", "sym"),
     "KC_LPRN": ("(", "sym"),
     "KC_RPRN": (")", "sym"),
     "KC_BSLS": ("\\", "sym"),

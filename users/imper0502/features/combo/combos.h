@@ -23,12 +23,13 @@ const uint16_t PROGMEM right_outside_col_combo[] = {KC_U, KC_E, COMBO_END};
 
 #if IMPER0502_TD_THUMB
 /* Hold D or V together with the left thumb Shift to turn a layer on: the layer is off again when they are let go. */
-const uint16_t PROGMEM thumb_numpad_combo[] = {KC_D, TD(SHIFT_DANCE), COMBO_END};
-const uint16_t PROGMEM thumb_mouse_combo[] = {KC_V, TD(SHIFT_DANCE), COMBO_END};
+const uint16_t PROGMEM thumb_numpad_combo[] = {KC_V, TD(SHIFT_DANCE), COMBO_END};
+const uint16_t PROGMEM thumb_mouse_combo[] = {KC_D, TD(SHIFT_DANCE), COMBO_END};
 #endif
 
 enum combos {
   RC_LOU, RC_ROU,
+  RC_LIU, RC_RIU,
   RC_LH , RC_RH ,
   RC_LOD, RC_ROD,
   CC_LO, CC_LC, CC_LI,
@@ -37,13 +38,14 @@ enum combos {
   TC_NP, TC_MK,
 #endif
   /* Reserved for future combos: kept after registered entries so key_combos[] has no empty slots. */
-  RC_LIU, RC_DU, RC_RIU,
+  RC_DU,
   RC_DH,
   RC_LID, RC_DD, RC_RID
 };
 
 combo_t key_combos[] = {
   [RC_LOU] = COMBO(left_outside_up_row_combo, KC_ENT),   [RC_ROU] = COMBO(right_outside_up_row_combo, KC_BSPC),
+  [RC_LIU] = COMBO(left_inside_up_row_combo, KC_LBRC),   [RC_RIU] = COMBO(right_inside_up_row_combo, KC_RBRC),
   [RC_LH]  = COMBO(left_home_row_combo, MO(_MK)),        [RC_RH]  = COMBO(right_home_row_combo, MO(_NP)),
   [RC_LOD] = COMBO(left_outside_down_row_combo, KC_DEL), [RC_ROD] = COMBO(right_outside_down_row_combo, KC_INS),
 

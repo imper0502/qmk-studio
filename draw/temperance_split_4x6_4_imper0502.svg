@@ -179,13 +179,13 @@ rect.sys   { fill: #dbb9b4; }
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sym"/>
 <text x="0" y="0" class="key sym tap">$</text>
 </g>
-<g transform="translate(845, 55) rotate(-12.0)" class="key sym keypos-10">
-<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sym"/>
-<text x="0" y="0" class="key sym tap">_</text>
+<g transform="translate(845, 55) rotate(-12.0)" class="key sys keypos-10">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sys"/>
+<text x="0" y="0" class="key sys tap">Ins</text>
 </g>
-<g transform="translate(903, 42) rotate(-12.0)" class="key sym keypos-11">
-<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sym"/>
-<text x="0" y="0" class="key sym tap">+</text>
+<g transform="translate(903, 42) rotate(-12.0)" class="key sys keypos-11">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sys"/>
+<text x="0" y="0" class="key sys tap">Del</text>
 </g>
 <g transform="translate(61, 101) rotate(12.0)" class="key sys keypos-12">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sys"/>
@@ -393,45 +393,53 @@ rect.sys   { fill: #dbb9b4; }
 <rect rx="6" ry="6" x="747" y="82" width="28" height="26" class="combo sys"/>
 <text x="761" y="95" class="combo sys tap">Bksp</text>
 </g>
-<g class="combo sys combopos-2">
+<g class="combo sym combopos-2">
+<rect rx="6" ry="6" x="260" y="95" width="28" height="26" class="combo sym"/>
+<text x="274" y="108" class="combo sym tap">[</text>
+</g>
+<g class="combo sym combopos-3">
+<rect rx="6" ry="6" x="689" y="95" width="28" height="26" class="combo sym"/>
+<text x="703" y="108" class="combo sym tap">]</text>
+</g>
+<g class="combo sys combopos-4">
 <rect rx="6" ry="6" x="176" y="200" width="28" height="26" class="combo sys"/>
 <text x="190" y="213" class="combo sys tap">Del</text>
 </g>
-<g class="combo sys combopos-3">
+<g class="combo sys combopos-5">
 <rect rx="6" ry="6" x="772" y="200" width="28" height="26" class="combo sys"/>
 <text x="786" y="213" class="combo sys tap">Ins</text>
 </g>
-<g class="combo sym combopos-4">
+<g class="combo sym combopos-6">
 <rect rx="6" ry="6" x="226" y="111" width="28" height="26" class="combo sym"/>
 <text x="240" y="124" class="combo sym tap">{</text>
 </g>
-<g class="combo sym combopos-5">
+<g class="combo sym combopos-7">
 <rect rx="6" ry="6" x="281" y="138" width="28" height="26" class="combo sym"/>
 <text x="295" y="151" class="combo sym tap">(</text>
 </g>
-<g class="combo sym combopos-6">
+<g class="combo sym combopos-8">
 <rect rx="6" ry="6" x="340" y="150" width="28" height="26" class="combo sym"/>
 <text x="354" y="163" class="combo sym tap">\</text>
 </g>
-<g class="combo sym combopos-7">
+<g class="combo sym combopos-9">
 <rect rx="6" ry="6" x="608" y="150" width="28" height="26" class="combo sym"/>
 <text x="622" y="163" class="combo sym tap">/</text>
 </g>
-<g class="combo sym combopos-8">
+<g class="combo sym combopos-10">
 <rect rx="6" ry="6" x="667" y="138" width="28" height="26" class="combo sym"/>
 <text x="681" y="151" class="combo sym tap">)</text>
 </g>
-<g class="combo sym combopos-9">
+<g class="combo sym combopos-11">
 <rect rx="6" ry="6" x="723" y="111" width="28" height="26" class="combo sym"/>
 <text x="737" y="124" class="combo sym tap">}</text>
 </g>
-<g class="combo layer combopos-10">
-<rect rx="6" ry="6" x="293" y="263" width="28" height="26" class="combo layer"/>
-<text x="307" y="276" class="combo layer tap">NP</text>
-</g>
-<g class="combo layer combopos-11">
+<g class="combo layer combopos-12">
 <rect rx="6" ry="6" x="322" y="269" width="28" height="26" class="combo layer"/>
-<text x="336" y="282" class="combo layer tap">MK</text>
+<text x="336" y="282" class="combo layer tap">NP</text>
+</g>
+<g class="combo layer combopos-13">
+<rect rx="6" ry="6" x="293" y="263" width="28" height="26" class="combo layer"/>
+<text x="307" y="276" class="combo layer tap">MK</text>
 </g>
 </g>
 </g>
@@ -488,8 +496,9 @@ rect.sys   { fill: #dbb9b4; }
 </g>
 <g transform="translate(61, 101) rotate(12.0)" class="key sys keypos-12">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sys"/>
-<text x="0" y="0" class="key sys tap">Close</text>
-<text x="0" y="-26" class="key sys shifted">Desk</text>
+<text x="0" y="0" class="key sys tap">
+<tspan x="0" dy="-0.6em">Desk</tspan><tspan x="0" dy="1.2em">←</tspan>
+</text>
 </g>
 <g transform="translate(119, 113) rotate(12.0)" class="key sym keypos-13">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sym"/>
@@ -533,14 +542,13 @@ rect.sys   { fill: #dbb9b4; }
 </g>
 <g transform="translate(916, 101) rotate(-12.0)" class="key sys keypos-23">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sys"/>
-<text x="0" y="0" class="key sys tap">Desk</text>
-<text x="0" y="-26" class="key sys shifted">Win+D</text>
-</g>
-<g transform="translate(48, 160) rotate(12.0)" class="key sys keypos-24">
-<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sys"/>
 <text x="0" y="0" class="key sys tap">
-<tspan x="0" dy="-0.6em">Desk</tspan><tspan x="0" dy="1.2em">←</tspan>
+<tspan x="0" dy="-0.6em">Desk</tspan><tspan x="0" dy="1.2em">→</tspan>
 </text>
+</g>
+<g transform="translate(48, 160) rotate(12.0)" class="key mod keypos-24">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key mod"/>
+<text x="0" y="0" class="key mod tap">Win</text>
 </g>
 <g transform="translate(107, 172) rotate(12.0)" class="key sym keypos-25">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sym"/>
@@ -584,17 +592,19 @@ rect.sys   { fill: #dbb9b4; }
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sym"/>
 <text x="0" y="0" class="key sym tap">]</text>
 </g>
-<g transform="translate(928, 160) rotate(-12.0)" class="key sys keypos-35">
-<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sys"/>
-<text x="0" y="0" class="key sys tap">
-<tspan x="0" dy="-0.6em">Desk</tspan><tspan x="0" dy="1.2em">→</tspan>
+<g transform="translate(928, 160) rotate(-12.0)" class="key mod keypos-35">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key mod"/>
+<text x="0" y="0" class="key mod tap">Win</text>
+</g>
+<g transform="translate(36, 218) rotate(12.0)" class="key mod keypos-36">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key mod"/>
+<text x="0" y="0" class="key mod tap">
+<tspan x="0" dy="-0.6em">Ctrl</tspan><tspan x="0" dy="1.2em">Alt</tspan>
 </text>
 </g>
-<g transform="translate(36, 218) rotate(12.0)" class="key keypos-36">
-<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key"/>
-</g>
-<g transform="translate(94, 231) rotate(12.0)" class="key keypos-37">
-<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key"/>
+<g transform="translate(94, 231) rotate(12.0)" class="key sym keypos-37">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sym"/>
+<text x="0" y="0" class="key sym tap">%</text>
 </g>
 <g transform="translate(159, 214) rotate(12.0)" class="key num keypos-38">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key num"/>
@@ -608,8 +618,9 @@ rect.sys   { fill: #dbb9b4; }
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key num"/>
 <text x="0" y="0" class="key num tap">3</text>
 </g>
-<g transform="translate(335, 251) rotate(12.0)" class="key keypos-41">
-<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key"/>
+<g transform="translate(335, 251) rotate(12.0)" class="key layer keypos-41">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key layer"/>
+<text x="0" y="0" class="key layer tap">NumPad</text>
 </g>
 <g transform="translate(641, 251) rotate(-12.0)" class="key mod keypos-42">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key mod"/>
@@ -631,11 +642,16 @@ rect.sys   { fill: #dbb9b4; }
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sym"/>
 <text x="0" y="0" class="key sym tap">%</text>
 </g>
-<g transform="translate(941, 218) rotate(-12.0)" class="key keypos-47">
-<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key"/>
+<g transform="translate(941, 218) rotate(-12.0)" class="key mod keypos-47">
+<rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key mod"/>
+<text x="0" y="0" class="key mod tap">
+<tspan x="0" dy="-0.6em">RCtrl</tspan><tspan x="0" dy="1.2em">RAlt</tspan>
+</text>
 </g>
-<g transform="translate(217, 303) rotate(12.0)" class="key keypos-48">
-<rect rx="6" ry="6" x="-28" y="-36" width="56" height="71" class="key"/>
+<g transform="translate(217, 303) rotate(12.0)" class="key sys keypos-48">
+<rect rx="6" ry="6" x="-28" y="-36" width="56" height="71" class="key sys"/>
+<text x="0" y="0" class="key sys tap">Close</text>
+<text x="0" y="-34" class="key sys shifted">Desk</text>
 </g>
 <g transform="translate(279, 301) rotate(12.0)" class="key sym keypos-49">
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key sym"/>
@@ -661,8 +677,10 @@ rect.sys   { fill: #dbb9b4; }
 <rect rx="6" ry="6" x="-28" y="-28" width="56" height="56" class="key nav"/>
 <text x="0" y="0" class="key nav tap">PgDn</text>
 </g>
-<g transform="translate(759, 303) rotate(-12.0)" class="key keypos-55">
-<rect rx="6" ry="6" x="-28" y="-36" width="56" height="71" class="key"/>
+<g transform="translate(759, 303) rotate(-12.0)" class="key sys keypos-55">
+<rect rx="6" ry="6" x="-28" y="-36" width="56" height="71" class="key sys"/>
+<text x="0" y="0" class="key sys tap">Desk</text>
+<text x="0" y="-34" class="key sys shifted">Win+D</text>
 </g>
 </g>
 </g>
