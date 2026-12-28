@@ -660,13 +660,13 @@ class RetroTapping : public TestFixture {
     KeymapKey mt_esc  = KeymapKey{0, 1, 0, MT_ESC};
     KeymapKey mt_bsls = KeymapKey{0, 2, 0, MT_BSLS};
     KeymapKey mt_quot = KeymapKey{0, 3, 0, MT_QUOT};
-    KeymapKey mt_grv  = KeymapKey{0, 4, 0, MT_GRV};
+    KeymapKey mt_pscr = KeymapKey{0, 4, 0, MT_PSCR};
 
     void SetUp() override {
         layer_clear();
         clear_mods();
         clear_oneshot_mods();
-        set_keymap({mt_bspc, mt_esc, mt_bsls, mt_quot, mt_grv});
+        set_keymap({mt_bspc, mt_esc, mt_bsls, mt_quot, mt_pscr});
         EXPECT_CALL(driver, send_keyboard_mock(_)).WillRepeatedly(Invoke([&](report_keyboard_t& report) { reports.push_back(report); }));
     }
 
@@ -737,22 +737,22 @@ TEST_F(RetroTapping, TappedMtQuotStillSendsQuote) {
     EXPECT_TRUE(sent(KC_QUOT));
 }
 
-TEST_F(RetroTapping, HeldMtGrvHoldsCtrlAltWithoutSendingGrave) {
-    mt_grv.press();
+TEST_F(RetroTapping, HeldMtPscrHoldsCtrlAltWithoutSendingPrintScreen) {
+    mt_pscr.press();
     run_one_scan_loop();
     idle_for(TAPPING_TERM * 2);
     EXPECT_EQ(last_mods(), MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT));
 
-    mt_grv.release();
+    mt_pscr.release();
     run_one_scan_loop();
 
-    EXPECT_FALSE(sent(KC_GRV));
+    EXPECT_FALSE(sent(KC_PSCR));
     EXPECT_EQ(last_mods(), 0);
 }
 
-TEST_F(RetroTapping, TappedMtGrvStillSendsGrave) {
-    tap_key(mt_grv);
-    EXPECT_TRUE(sent(KC_GRV));
+TEST_F(RetroTapping, TappedMtPscrStillSendsPrintScreen) {
+    tap_key(mt_pscr);
+    EXPECT_TRUE(sent(KC_PSCR));
 }
 
 TEST_F(RetroTapping, HeldMtEscStillSendsEsc) {

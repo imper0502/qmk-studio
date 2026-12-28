@@ -18,7 +18,6 @@ draw_config:
 
 parse_config:
   qmk_keycode_map:
-    "ALT_ESC": {t: "Alt Esc", type: sys}
     "CW_TOGG": {t: "Caps Wd", type: sys}
     "KC_0": {t: "0", type: num}
     "KC_1": {t: "1", type: num}
@@ -90,8 +89,6 @@ parse_config:
     "KC_PERC": {t: "%", type: sym}
     "KC_PGDN": {t: "PgDn", type: nav}
     "KC_PGUP": {t: "PgUp", type: nav}
-    "KC_PLUS": {t: "+", type: sym}
-    "KC_PSCR": {t: "PrtSc", type: sys}
     "KC_Q": {t: "Q"}
     "KC_R": {t: "R"}
     "KC_RBRC": {t: "]", type: sym}
@@ -107,7 +104,6 @@ parse_config:
     "KC_TAB": {t: "Tab", type: sys}
     "KC_TRNS": {t: "▽", type: trans}
     "KC_U": {t: "U"}
-    "KC_UNDS": {t: "_", type: sym}
     "KC_UP": {t: "↑", type: nav}
     "KC_V": {t: "V"}
     "KC_W": {t: "W"}
@@ -118,21 +114,16 @@ parse_config:
     "MT_BSLS": {t: "\\", s: "|", h: "Ctrl Alt", type: mod}
     "MT_BSPC": {t: "Bksp", h: "Ctrl", type: mod}
     "MT_ESC": {t: "Esc", h: "Win", type: mod}
-    "MT_GRV": {t: "`", s: "~", h: "Ctrl Alt", type: mod}
+    "MT_PSCR": {t: "PrtSc", h: "Ctrl Alt", type: mod}
     "MT_QUOT": {t: "'", s: "\"", h: "Win", type: mod}
     "RA_RCTL": {t: "RCtrl RAlt", type: mod}
     "SFT_TAB": {t: "Sft Tab", type: sys}
     "TD_ALT": {t: "Alt", s: "Ctrl Sft", h: "Alt", type: dance}
-    "TD_ASTB": {t: "Alt Sft Tab", type: dance}
-    "TD_ATAB": {t: "Alt Tab", type: dance}
     "TD_ENT": {t: "Enter", h: "Ctrl Fn", type: dance}
     "TD_GRV": {t: "`", s: "~", h: "Alt Fn", type: dance}
-    "TD_LBRC": {t: "[", s: "{", h: "Alt Fn", type: dance}
-    "TD_SCLN": {t: ";", s: ":", h: "Alt Fn", type: dance}
     "TD_SFT": {t: "Sft", s: "Caps Wd", h: "Shift", type: dance}
     "TD_SPC": {t: "Space", h: "Fn", type: dance}
     "TG(_NP)": {t: "NumPad", type: layer}
-    "WC_D": {t: "Desk", s: "Win+D", type: sys}
-    "WC_F4": {t: "Close", s: "Desk", type: sys}
     "WC_LEFT": {t: "Desk ←", type: sys}
     "WC_RGHT": {t: "Desk →", type: sys}
+    "WIN_TAB": {t: "Win Tab", type: sys}
