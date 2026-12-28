@@ -5,8 +5,7 @@ static td_state_t td_backspace_state;
 
 void td_backspace_finished(tap_dance_state_t *state, void *user_data) {
     td_backspace_state = current_dance(state);
-    switch (td_backspace_state)
-    {
+    switch (td_backspace_state) {
     case TD_HOLD_2:
         register_mods(MOD_LCTL|MOD_LSFT);
         break;
@@ -20,8 +19,7 @@ void td_backspace_finished(tap_dance_state_t *state, void *user_data) {
 }
 
 void td_backspace_reset(tap_dance_state_t *state, void *user_data) {
-    switch (td_backspace_state)
-    {
+    switch (td_backspace_state) {
     case TD_HOLD_2:
         unregister_mods(MOD_LCTL|MOD_LSFT);
         break;

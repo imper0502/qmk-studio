@@ -15,18 +15,9 @@ enum tap_dance_names {
 #if IMPER0502_TD_GRAVE
     GRAVE_DANCE,
 #endif
-#if IMPER0502_TD_LBRC
-    LBRC_DANCE,
-#endif
-#if IMPER0502_TD_SCLN
-    SCLN_DANCE,
-#endif
 #if IMPER0502_TD_EDGE
     QUOTE_DANCE,
     BACKSLASH_DANCE,
-#endif
-#if IMPER0502_TD_TABLE
-    TABLE_DANCE,
 #endif
 #if IMPER0502_TD_INSERT_PLUS
     INSERT_PLUS,
@@ -36,10 +27,6 @@ enum tap_dance_names {
 #endif
 #if IMPER0502_TD_ALT_SFT_TABLE
     ALT_SFT_TABLE,
-#endif
-#if IMPER0502_TD_COMMA_DOT
-    COMMA_DANCE,
-    DOT_DANCE,
 #endif
 };
 
@@ -51,12 +38,10 @@ typedef enum {
     OTHERWISE
 } td_state_t;
 
-/* The dance ended while the key was held, or cut short by another key, during the 1st, 2nd or 3rd press.
- * Use these in a case label rather than spelling the range out: they rely on the order of td_state_t above,
+/* The dance ended while the key was held, or cut short by another key, during the 2nd press.
+ * Use this in a case label rather than spelling the range out: it relies on the order of td_state_t above,
  * which tap_dance.c checks. */
-#define TD_HOLD_1 TAPPING ... JUST_HOLD
 #define TD_HOLD_2 DUAL_TAPPING ... TAP_AND_HOLD
-#define TD_HOLD_3 TRI_TAPPING ... TAP_TAP_HOLD
 
 td_state_t current_dance(tap_dance_state_t *state);
 
@@ -95,19 +80,9 @@ extern td_layer_t td_print_screen;
 #if IMPER0502_TD_GRAVE
 extern td_layer_t td_grave;
 #endif
-#if IMPER0502_TD_LBRC
-extern td_layer_t td_lbracket;
-#endif
-#if IMPER0502_TD_SCLN
-extern td_layer_t td_semicolon;
-#endif
 #if IMPER0502_TD_EDGE
 extern td_layer_t td_quote;
 extern td_layer_t td_backslash;
-#endif
-#if IMPER0502_TD_TABLE
-void td_table_finished(tap_dance_state_t *state, void *user_data);
-void td_table_reset(tap_dance_state_t *state, void *user_data);
 #endif
 #if IMPER0502_TD_INSERT_PLUS
 void td_insert_plus_finished(tap_dance_state_t *state, void *user_data);

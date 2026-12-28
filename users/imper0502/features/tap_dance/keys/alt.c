@@ -5,8 +5,7 @@ static td_state_t td_alt_state;
 
 void td_alt_finished(tap_dance_state_t *state, void *user_data) {
     td_alt_state = current_dance(state);
-    switch (td_alt_state)
-    {
+    switch (td_alt_state) {
     case TD_HOLD_2:
         register_mods(MOD_LSFT|MOD_LCTL);
         break;
@@ -21,19 +20,16 @@ void td_alt_finished(tap_dance_state_t *state, void *user_data) {
         register_mods(MOD_LALT);
         break;
     }
-    return;
 }
 
 void td_alt_reset(tap_dance_state_t *state, void *user_data) {
-    switch (td_alt_state)
-    {
+    switch (td_alt_state) {
     case TD_HOLD_2:
         unregister_mods(MOD_LSFT|MOD_LCTL);
         break;
     default:
         unregister_mods(MOD_LALT);
-        return;
+        break;
     }
-    return;
 }
 #endif

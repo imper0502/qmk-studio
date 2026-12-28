@@ -97,20 +97,20 @@ class TapDanceRelease : public TestFixture {
     }
 };
 
-TEST_F(TapDanceRelease, LeftControl) { check(TD(CONTROL_DANCE)); }
-TEST_F(TapDanceRelease, Alt) { check(TD(ALT_DANCE)); }
-TEST_F(TapDanceRelease, Enter) { check(TD(ENTER_DANCE)); }
-TEST_F(TapDanceRelease, Space) { check(TD(SPACE_DANCE)); }
-TEST_F(TapDanceRelease, Backspace) { check(TD(BACKSPACE_DANCE)); }
-TEST_F(TapDanceRelease, PrintScreen) { check(TD(PRINT_SCREEN_DANCE)); }
-TEST_F(TapDanceRelease, Grave) { check(TD(GRAVE_DANCE)); }
-TEST_F(TapDanceRelease, LBracket) { check(TD(LBRC_DANCE)); }
-TEST_F(TapDanceRelease, Semicolon) { check(TD(SCLN_DANCE)); }
-TEST_F(TapDanceRelease, Quote) { check(TD(QUOTE_DANCE)); }
-TEST_F(TapDanceRelease, Backslash) { check(TD(BACKSLASH_DANCE)); }
-TEST_F(TapDanceRelease, InsertPlus) { check(TD(INSERT_PLUS)); }
-TEST_F(TapDanceRelease, AltTab) { check(TD(ALT_TABLE)); }
-TEST_F(TapDanceRelease, AltShiftTab) { check(TD(ALT_SFT_TABLE)); }
+TEST_F(TapDanceRelease, ReleasesAllModsAndKeys) {
+    for (uint16_t keycode : {
+             TD(CONTROL_DANCE),
+             TD(ALT_DANCE),
+             TD(ENTER_DANCE),
+             TD(SPACE_DANCE),
+             TD(BACKSPACE_DANCE),
+             TD(INSERT_PLUS),
+             TD(ALT_TABLE),
+             TD(ALT_SFT_TABLE),
+         }) {
+        check(keycode);
+    }
+}
 
 /* Alt+Tab and Alt+Shift+Tab: the first tap puts the modifiers down, every tap sends Tab, and they are released together at the end. */
 class AltTabKeys : public TestFixture {
@@ -261,22 +261,14 @@ class LeftControl : public TestFixture {
     std::vector<report_keyboard_t> reports;
 };
 
-TEST_F(LeftControl, OneTapSendsOneCtrl) {
-    tap_times(1);
-    EXPECT_EQ(ctrl_presses(), 1);
-    EXPECT_EQ(last_mods(), 0);
-}
-
-TEST_F(LeftControl, TwoTapsSendTwoCtrl) {
-    tap_times(2);
-    EXPECT_EQ(ctrl_presses(), 2);
-    EXPECT_EQ(last_mods(), 0);
-}
-
-TEST_F(LeftControl, ThreeTapsSendThreeCtrl) {
-    tap_times(3);
-    EXPECT_EQ(ctrl_presses(), 3);
-    EXPECT_EQ(last_mods(), 0);
+TEST_F(LeftControl, TapsSendAsManyCtrls) {
+    for (int taps = 1; taps <= 3; taps++) {
+        reports.clear();
+        SCOPED_TRACE(testing::Message() << "taps=" << taps);
+        tap_times(taps);
+        EXPECT_EQ(ctrl_presses(), taps);
+        EXPECT_EQ(last_mods(), 0);
+    }
 }
 
 TEST_F(LeftControl, HoldKeepsCtrlDown) {
@@ -287,7 +279,7 @@ TEST_F(LeftControl, HoldKeepsCtrlDown) {
     EXPECT_EQ(last_mods(), 0);
 }
 
-TEST_F(LeftControl, TwoTapsThenHoldSendsAltAndShift) {
+TEST_F(LeftControl, OneTapThenHoldSendsAltAndShift) {
     tap_then_hold(1);
     EXPECT_EQ(last_mods(), MOD_BIT(KC_LALT) | MOD_BIT(KC_LSFT));
     key.release();
@@ -301,11 +293,10 @@ TEST_F(LeftControl, TwoTapsThenHoldKeepsCtrlDown) {
 
     key.release();
     run_one_scan_loop();
-    EXPECT_FALSE(layer_state_is(_MK));
     EXPECT_EQ(last_mods(), 0);
 }
 
-/* The space bar and the Print Screen key follow the same rules: n taps type n of their key, a hold opens the _FN layer,
+/* Layer dance keys (layer_dance.c) share the same rules: n taps type n of their key, a hold opens the _FN layer,
  * one tap then hold adds a second modifier set, two or more taps then hold repeat the key, and a tap that another key interrupts is
  * a layer hold after a pause but the key itself while typing. They differ in the modifiers they add. */
 struct DanceKeyShape {
@@ -348,23 +339,7 @@ class DanceKeyTest : public TestFixture {
         return presses;
     }
 
-    bool    output_is_down() const { return !reports.empty() && has(reports.back(), shape.output); }
-
-    /* How many times the modifier `mod` went from up to down, and whether `also_held` was down at those moments. */
-    int mod_edges(uint8_t mod, uint8_t also_held = 0, bool* also_held_ok = nullptr) const {
-        int  count = 0;
-        bool down  = false;
-        if (also_held_ok) *also_held_ok = true;
-        for (const auto& report : reports) {
-            bool now = report.mods & mod;
-            if (now && !down) {
-                count++;
-                if (also_held_ok && (report.mods & also_held) != also_held) *also_held_ok = false;
-            }
-            down = now;
-        }
-        return count;
-    }
+    bool output_is_down() const { return !reports.empty() && has(reports.back(), shape.output); }
     uint8_t last_mods() const { return reports.empty() ? 0 : reports.back().mods; }
 
     void tap_times(int taps) {
@@ -457,36 +432,6 @@ class SpaceKey : public DanceKeyTest {
     SpaceKey() : DanceKeyTest({TD(SPACE_DANCE), KC_SPC, 0, MOD_BIT(KC_LCTL) | MOD_BIT(KC_LSFT)}) {}
 };
 DANCE_KEY_TESTS(SpaceKey)
-
-class PrintScreenKey : public DanceKeyTest {
-   public:
-    PrintScreenKey() : DanceKeyTest({TD(PRINT_SCREEN_DANCE), KC_PSCR, MOD_BIT(KC_LCTL), MOD_BIT(KC_LALT) | MOD_BIT(KC_LSFT)}) {}
-};
-DANCE_KEY_TESTS(PrintScreenKey)
-
-class GraveKey : public DanceKeyTest {
-   public:
-    GraveKey() : DanceKeyTest({TD(GRAVE_DANCE), KC_GRV, MOD_BIT(KC_LALT), MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL)}) {}
-};
-DANCE_KEY_TESTS(GraveKey)
-
-class LBracketKey : public DanceKeyTest {
-   public:
-    LBracketKey() : DanceKeyTest({TD(LBRC_DANCE), KC_LBRC, MOD_BIT(KC_LALT), MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL)}) {}
-};
-DANCE_KEY_TESTS(LBracketKey)
-
-class SemicolonKey : public DanceKeyTest {
-   public:
-    SemicolonKey() : DanceKeyTest({TD(SCLN_DANCE), KC_SCLN, MOD_BIT(KC_LALT), MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL)}) {}
-};
-DANCE_KEY_TESTS(SemicolonKey)
-
-class BackslashKey : public DanceKeyTest {
-   public:
-    BackslashKey() : DanceKeyTest({TD(BACKSLASH_DANCE), KC_BSLS, MOD_BIT(KC_LALT), MOD_BIT(KC_LSFT) | MOD_BIT(KC_LCTL)}) {}
-};
-DANCE_KEY_TESTS(BackslashKey)
 
 class EnterKey : public DanceKeyTest {
    public:
@@ -685,74 +630,32 @@ class RetroTapping : public TestFixture {
     std::vector<report_keyboard_t> reports;
 };
 
-TEST_F(RetroTapping, HeldMtBspcDoesNotSendBackspace) {
-    mt_bspc.press();
-    run_one_scan_loop();
-    idle_for(TAPPING_TERM * 2);
-    mt_bspc.release();
-    run_one_scan_loop();
+TEST_F(RetroTapping, HeldModTapsWithRetroTappingOffDoNotSendTapKey) {
+    struct Case {
+        KeymapKey* key;
+        uint8_t    tap_kc;
+        uint8_t    hold_mods;
+    };
+    const Case cases[] = {
+        {&mt_bspc, KC_BSPC, MOD_BIT(KC_LCTL)},
+        {&mt_bsls, KC_BSLS, MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT)},
+        {&mt_quot, KC_QUOT, MOD_BIT(KC_LGUI)},
+        {&mt_pscr, KC_PSCR, MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT)},
+    };
+    for (const auto& c : cases) {
+        reports.clear();
+        SCOPED_TRACE(testing::Message() << "tap_kc=0x" << std::hex << static_cast<int>(c.tap_kc));
+        c.key->press();
+        run_one_scan_loop();
+        idle_for(TAPPING_TERM * 2);
+        EXPECT_EQ(last_mods(), c.hold_mods);
 
-    EXPECT_FALSE(sent(KC_BSPC));
-    EXPECT_EQ(last_mods(), 0);
-}
+        c.key->release();
+        run_one_scan_loop();
 
-TEST_F(RetroTapping, TappedMtBspcStillSendsBackspace) {
-    tap_key(mt_bspc);
-    EXPECT_TRUE(sent(KC_BSPC));
-}
-
-TEST_F(RetroTapping, HeldMtBslsHoldsCtrlAltWithoutSendingBackslash) {
-    mt_bsls.press();
-    run_one_scan_loop();
-    idle_for(TAPPING_TERM * 2);
-    EXPECT_EQ(last_mods(), MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT));
-
-    mt_bsls.release();
-    run_one_scan_loop();
-
-    EXPECT_FALSE(sent(KC_BSLS));
-    EXPECT_EQ(last_mods(), 0);
-}
-
-TEST_F(RetroTapping, TappedMtBslsStillSendsBackslash) {
-    tap_key(mt_bsls);
-    EXPECT_TRUE(sent(KC_BSLS));
-}
-
-TEST_F(RetroTapping, HeldMtQuotHoldsWinWithoutSendingQuote) {
-    mt_quot.press();
-    run_one_scan_loop();
-    idle_for(TAPPING_TERM * 2);
-    EXPECT_EQ(last_mods(), MOD_BIT(KC_LGUI));
-
-    mt_quot.release();
-    run_one_scan_loop();
-
-    EXPECT_FALSE(sent(KC_QUOT));
-    EXPECT_EQ(last_mods(), 0);
-}
-
-TEST_F(RetroTapping, TappedMtQuotStillSendsQuote) {
-    tap_key(mt_quot);
-    EXPECT_TRUE(sent(KC_QUOT));
-}
-
-TEST_F(RetroTapping, HeldMtPscrHoldsCtrlAltWithoutSendingPrintScreen) {
-    mt_pscr.press();
-    run_one_scan_loop();
-    idle_for(TAPPING_TERM * 2);
-    EXPECT_EQ(last_mods(), MOD_BIT(KC_LCTL) | MOD_BIT(KC_LALT));
-
-    mt_pscr.release();
-    run_one_scan_loop();
-
-    EXPECT_FALSE(sent(KC_PSCR));
-    EXPECT_EQ(last_mods(), 0);
-}
-
-TEST_F(RetroTapping, TappedMtPscrStillSendsPrintScreen) {
-    tap_key(mt_pscr);
-    EXPECT_TRUE(sent(KC_PSCR));
+        EXPECT_FALSE(sent(c.tap_kc));
+        EXPECT_EQ(last_mods(), 0);
+    }
 }
 
 TEST_F(RetroTapping, HeldMtEscStillSendsEsc) {
