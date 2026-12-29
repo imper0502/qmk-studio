@@ -10,6 +10,14 @@
 #    define COMBO_ONLY_FROM_LAYER 0 /* _BS: the combos are the keys of the base layer, at the same positions on every layer */
 #endif
 
+/* Keyboards may define TAPPING_TERM in keyboard.json (info_config.h is included before this file). */
+#undef TAPPING_TERM
+#define TAPPING_TERM 256
+#ifndef TAPPING_TERM_PER_KEY
+#    define TAPPING_TERM_PER_KEY
+#endif
+#define IMPER0502_THUMB_TAPPING_TERM 192
+
 #define RETRO_TAPPING
 #define RETRO_TAPPING_PER_KEY
 #define DUMMY_MOD_NEUTRALIZER_KEYCODE KC_RIGHT_CTRL

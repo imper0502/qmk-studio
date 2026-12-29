@@ -6,7 +6,7 @@
 
 | 路徑 | 內容 |
 |---|---|
-| `config.h` | 所有 `imper0502` keymap 共用的設定:retro tapping 與 neutralizer、one-shot 逾時、滑鼠鍵、LED。各 layout 的 `config.h` 只放功能開關與該 layout 自己的設定 |
+| `config.h` | 所有 `imper0502` keymap 共用的設定:`TAPPING_TERM`(256)、`IMPER0502_THUMB_TAPPING_TERM`(192)與 `TAPPING_TERM_PER_KEY`、retro tapping 與 neutralizer、one-shot 逾時、滑鼠鍵、LED。各 layout 的 `config.h` 只放功能開關與該 layout 自己的設定 |
 | `imper0502.h` / `imper0502.c` | 層名稱、共用巨集(`MT_ESC`、`MT_BSPC`、`MT_BSLS`、`MT_QUOT`、`MT_PSCR`、`LT_BTN3`),以及 `get_retro_tapping`(對 `MT_BSPC`、`MT_BSLS`、`MT_QUOT` 與 `MT_PSCR` 關閉 retro tapping)、`matrix_scan_user`、`keyboard_post_init_user`、`process_record_user` |
 | `layout_4x6.h` | split_4x6_3/4/5 共用的鍵位:每層的 4x6 主區(`<層>_4x6`)與內側六個拇指鍵(`<層>_THUMBS`),以及展開它們的 `LAYOUT_split_4x6_<n>_w`。三個 `keymap.c` 只補自己多出的外側與下排拇指鍵,改鍵位只要改這個檔 |
 | `keymap.h` | 只給 `keymap.c` 引用:QMK 直接從 keymap 讀取的表(tap dance、key override、combo)與 keymap 用的巨集 |
@@ -40,6 +40,10 @@
 | `tap_dance/idle_timer.c` | 跟著 `IMPER0502_TD_THUMB`、`IMPER0502_TD_PRINT_SCREEN`、`IMPER0502_TD_GRAVE` 或 `IMPER0502_TD_EDGE`:按住會開 `_FN` 層的 tap dance 會讀 `is_idle_timeout`,且 `KC_ESC` 與單擊 `MT_ESC` 會清除修飾鍵 |
 
 `tap_dance/` 的開關需要 `TAP_DANCE_ENABLE = yes`,`IMPER0502_TD_THUMB` 另外需要 `CAPS_WORD_ENABLE = yes`(`TD_SFT` 用 Caps Word),不符合時編譯會出現 `#error`。keymap 用到的 `TD_*` 所對應的開關必須是 1,否則會出現 `undeclared` 錯誤。
+
+## Tapping term
+
+`config.h` 先 `#undef` 鍵盤 `keyboard.json` 的預設值,統一將所有 `imper0502` keymap 的 `TAPPING_TERM` 設為 256 ms、`IMPER0502_THUMB_TAPPING_TERM` 設為 192 ms,並開啟 `TAPPING_TERM_PER_KEY`。`features/tap_dance/tapping_term.c` 依鍵分三組:拇指區 tap dance(`TD_CTL`、`TD_ALT`、`TD_ENT`、`TD_SPC`、`TD_SFT`、`TD_BSPC`、`TD_PSCR`、`TD_GRV`、`TD_QUOT`、`TD_BSLS`、`TD_INSP`)、`MT_BSPC` 與 `LT_BTN3` 用 `IMPER0502_THUMB_TAPPING_TERM`(192 ms),`TD_ATAB`、`TD_ASTB` 用 `TAPPING_TERM * 4`(1024 ms),其餘用 `TAPPING_TERM`(256 ms)。
 
 ## License
 
