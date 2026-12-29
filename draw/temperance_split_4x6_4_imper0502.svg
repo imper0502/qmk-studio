@@ -440,6 +440,14 @@ rect.sys   { fill: #dbb9b4; }
 <rect rx="6" ry="6" x="293" y="263" width="28" height="26" class="combo layer"/>
 <text x="307" y="276" class="combo layer tap">MK</text>
 </g>
+<g class="combo layer combopos-14">
+<rect rx="6" ry="6" x="626" y="269" width="28" height="26" class="combo layer"/>
+<text x="640" y="282" class="combo layer tap">NP</text>
+</g>
+<g class="combo layer combopos-15">
+<rect rx="6" ry="6" x="655" y="263" width="28" height="26" class="combo layer"/>
+<text x="669" y="276" class="combo layer tap">MK</text>
+</g>
 </g>
 </g>
 <g transform="translate(30, 432)" class="layer-Fn">
