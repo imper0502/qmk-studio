@@ -439,6 +439,85 @@ class EnterKey : public DanceKeyTest {
 };
 DANCE_KEY_TESTS(EnterKey)
 
+class IdleTimer : public TestFixture {
+   protected:
+    KeymapKey space   = KeymapKey{0, 0, 0, TD(SPACE_DANCE)};
+    KeymapKey key_a   = KeymapKey{0, 1, 0, KC_A};
+    KeymapKey key_c   = KeymapKey{0, 2, 0, KC_C};
+    KeymapKey key_dn  = KeymapKey{0, 3, 0, KC_DOWN};
+    KeymapKey lctl    = KeymapKey{0, 4, 0, KC_LCTL};
+    KeymapKey mt_bspc = KeymapKey{0, 5, 0, MT_BSPC};
+    KeymapKey mt_quot = KeymapKey{0, 6, 0, MT_QUOT};
+
+    void SetUp() override {
+        layer_clear();
+        clear_mods();
+        clear_oneshot_mods();
+        is_idle_timeout = true;
+        set_keymap({space, key_a, key_c, key_dn, lctl, mt_bspc, mt_quot,
+                    KeymapKey{_FN, 0, 0, KC_TRNS}, KeymapKey{_FN, 1, 0, KC_TRNS}});
+        EXPECT_CALL(driver, send_keyboard_mock(_)).Times(testing::AnyNumber());
+    }
+
+    void interrupt_space_and_expect_fn(bool expect_fn) {
+        space.press();
+        run_one_scan_loop();
+        key_a.press();
+        run_one_scan_loop();
+        EXPECT_EQ(layer_state_is(_FN), expect_fn);
+        key_a.release();
+        space.release();
+        idle_for(TAPPING_TERM * 2);
+        EXPECT_FALSE(layer_state_is(_FN));
+    }
+
+    TestDriver driver;
+};
+
+TEST_F(IdleTimer, NonTypingKeysDoNotBlockLayerHold) {
+    tap_key(key_dn);
+    EXPECT_TRUE(is_idle_timeout);
+    tap_key(mt_bspc);
+    EXPECT_TRUE(is_idle_timeout);
+
+    mt_quot.press();
+    run_one_scan_loop();
+    idle_for(TAPPING_TERM * 2);
+    mt_quot.release();
+    run_one_scan_loop();
+    EXPECT_TRUE(is_idle_timeout);
+
+    interrupt_space_and_expect_fn(true);
+
+    tap_key(mt_quot);
+    EXPECT_FALSE(is_idle_timeout);
+}
+
+TEST_F(IdleTimer, HotkeyDoesNotBlockLayerHold) {
+    lctl.press();
+    run_one_scan_loop();
+    tap_key(key_c);
+    lctl.release();
+    run_one_scan_loop();
+
+    EXPECT_TRUE(is_idle_timeout);
+    interrupt_space_and_expect_fn(true);
+}
+
+TEST_F(IdleTimer, TypingKeyRecoversAtIdleTimeout) {
+    tap_key(key_a);
+    EXPECT_FALSE(is_idle_timeout);
+
+    idle_for(IMPER0502_IDLE_TIMEOUT / 2);
+    idle_timer_task();
+    EXPECT_FALSE(is_idle_timeout);
+
+    idle_for(IMPER0502_IDLE_TIMEOUT - (IMPER0502_IDLE_TIMEOUT / 2) + 2);
+    idle_timer_task();
+    EXPECT_TRUE(is_idle_timeout);
+    interrupt_space_and_expect_fn(true);
+}
+
 class ShiftKey : public TestFixture {
    protected:
     KeymapKey shift = KeymapKey{0, 0, 0, TD(SHIFT_DANCE)};

@@ -37,7 +37,7 @@
 | `key_override/` | `KEY_OVERRIDE_ENABLE = yes` |
 | `combo/` | `COMBO_ENABLE = yes`;`config.h` 定義 `COMBO_ONLY_FROM_LAYER 0`(`_BS`),combo 永遠用 Base 層的鍵碼比對,所以在每一層的同樣實體位置都會觸發;左邊 V/D 加左拇指 Shift(`TD_SFT`)、或右邊 K/H 加右拇指 Space(`TD_SPC`)按住會開 NumPad 或 Mouse 層(`MO()`),放開就關 |
 | `led/` | 鍵盤定義了 `LED_PIN_ON_STATE`、`TXLED`、`RXLED` 才會編進去 |
-| `tap_dance/idle_timer.c` | 跟著 `IMPER0502_TD_THUMB`、`IMPER0502_TD_PRINT_SCREEN`、`IMPER0502_TD_GRAVE` 或 `IMPER0502_TD_EDGE`:按住會開 `_FN` 層的 tap dance 會讀 `is_idle_timeout`,且 `KC_ESC` 與單擊 `MT_ESC` 會清除修飾鍵 |
+| `tap_dance/idle_timer.c` | 跟著 `IMPER0502_TD_THUMB`、`IMPER0502_TD_PRINT_SCREEN`、`IMPER0502_TD_GRAVE` 或 `IMPER0502_TD_EDGE`:只有放開打字鍵(字母與標點,不含熱鍵、修飾鍵、方向鍵與編輯鍵)時才會重置 `is_idle_timeout`,停頓超過 `IMPER0502_IDLE_TIMEOUT`(預設 `TAPPING_TERM * 3 / 4`,即 192 ms)恢復為 true,供按住開 `_FN` 層的 tap dance 判斷;同時 `KC_ESC` 與單擊 `MT_ESC` 會清除修飾鍵 |
 
 `tap_dance/` 的開關需要 `TAP_DANCE_ENABLE = yes`,`IMPER0502_TD_THUMB` 另外需要 `CAPS_WORD_ENABLE = yes`(`TD_SFT` 用 Caps Word),不符合時編譯會出現 `#error`。keymap 用到的 `TD_*` 所對應的開關必須是 1,否則會出現 `undeclared` 錯誤。
 

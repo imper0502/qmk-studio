@@ -21,6 +21,9 @@ enum layer_names {
 #endif
 
 #if IMPER0502_TD_LAYER
+#    ifndef IMPER0502_IDLE_TIMEOUT
+#        define IMPER0502_IDLE_TIMEOUT (TAPPING_TERM * 3 / 4)
+#    endif
 extern bool is_idle_timeout;
 extern uint16_t is_idle_timer;
 void idle_timer_task(void);

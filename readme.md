@@ -79,6 +79,7 @@ make draw                      # 由 keymap 重新產生 draw/ 的圖
 - 左 Alt 鍵:按住是 Alt,點一下再按住是 Shift+Ctrl。
 - 左 Control 鍵每種手勢送出什麼:點一、二、三下各送一、二、三次 Ctrl;按住維持 Ctrl;點一下再按住送 Alt+Shift;點兩下再按住維持 Ctrl。
 - Layer dance(`layer_dance.c`,供空白鍵、Enter、Print Screen、Grave、引號與反斜線鍵共用)每種手勢:點 n 下送 n 個;按住開 `_FN` 層(並依該鍵設定按住修飾鍵,無設定則只開層);點一下再按住改送第二組修飾鍵加 `_FN` 層;點兩下以上再按住會重複送出;單擊被其他鍵打斷時,停頓後是層、打字中是該鍵本身。
+- Idle 偵測(`idle_timer.c`):只有放開打字鍵(含單擊標點 mod-tap)會重置 `is_idle_timeout`,方向鍵、編輯鍵、按住 mod-tap 與熱鍵(如 `Ctrl+C`)不阻擋開 `_FN` 層,且停頓超過 `IMPER0502_IDLE_TIMEOUT`(`0.75 * TAPPING_TERM`)即恢復可開層。
 - Shift 鍵(取代 `OSM`,沒有鎖定):點一下只讓下一個鍵加 Shift;點兩下以上開啟 Caps Word,Caps Word 開著時點任何下數都是關閉它;按住是 Shift,按住時按其他鍵,那個鍵也有 Shift;點一下以上再按住是 Ctrl+Alt。
 - `MT_ESC` 逃脫機制:單擊時清除殘留修飾鍵,按住當 Win 鍵使用時不清除其他按住中的修飾鍵。
 - `MT_BSPC`、`MT_BSLS`、`MT_QUOT` 與 `MT_PSCR` 關閉 retro tapping:按住維持對應修飾鍵,超過 tapping term 放開不送出單擊鍵碼;`MT_ESC` 保留 retro tapping。
